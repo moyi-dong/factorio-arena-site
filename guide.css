@@ -1,0 +1,569 @@
+body {
+  letter-spacing: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.mill {
+  background: #ff721d;
+  width: 33px;
+  height: 33px;
+  display: block;
+}
+.mill:before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  clip-path: polygon(
+    16% 78%,
+    16% 44%,
+    39% 28%,
+    39% 44%,
+    61% 28%,
+    61% 44%,
+    69% 44%,
+    69% 17%,
+    83% 17%,
+    83% 78%
+  );
+}
+.navlast {
+  font-size: 14px;
+  font-weight: 650;
+}
+.introline {
+  padding: 38px 0 29px;
+}
+h1 {
+  font-size: clamp(38px, 4.1vw, 60px);
+  line-height: 1.16;
+  margin: 12px 0 13px;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+}
+p {
+  line-height: 1.8;
+  color: #45484b;
+  text-wrap: pretty;
+}
+.introline p {
+  max-width: 850px;
+  font-size: 17px;
+}
+.watch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26%;
+  gap: 3%;
+  align-items: start;
+}
+#cinema {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #161719;
+  color: white;
+  box-shadow: 0 12px 24px -15px #29211488;
+}
+#cinema:fullscreen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: black;
+  border-radius: 0;
+}
+#cinema:fullscreen video {
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+}
+video {
+  cursor: pointer;
+}
+.controlbar {
+  padding: 0 16px 9px;
+}
+#timeline {
+  display: block;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  height: 22px;
+  background: transparent;
+  accent-color: var(--o);
+  cursor: pointer;
+}
+#timeline::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--o) var(--done), #58595a var(--done));
+}
+#timeline::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: white;
+  margin-top: -4px;
+}
+.buttons {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 650;
+}
+.buttons button,
+.buttons select {
+  min-height: 34px;
+  min-width: 30px;
+  color: white;
+  padding: 0 3px;
+}
+.buttons button:hover,
+.buttons select:hover {
+  color: #ff9855;
+}
+.buttons select {
+  background: #242527;
+  border: 0;
+  border-radius: 4px;
+}
+#toggle {
+  font-size: 17px;
+}
+.time {
+  font: 13px var(--mono);
+  color: #aaa;
+}
+.time b {
+  color: white;
+}
+.space {
+  flex: 1;
+}
+.under {
+  color: var(--mute);
+  font-size: 13px;
+  margin: 15px 0 0;
+}
+.under a,
+.copy a,
+.source a {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px solid #a9a9a9;
+}
+.under a:hover,
+.copy a:hover,
+.source a:hover {
+  color: #b64b07;
+}
+#spoken {
+  display: none;
+}
+aside {
+  border-top: 2px solid var(--ink);
+}
+.chapter-title {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.chapter-title h2 {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+#chapters button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  min-height: clamp(56px, 5vw, 65px);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+#chapters small {
+  display: block;
+  font:
+    12px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+#chapters time {
+  font: 600 13px var(--mono);
+  color: #646566;
+}
+#chapters button:hover {
+  background: #edede7;
+}
+#chapters [aria-current="true"] {
+  background: #f8e8da;
+  box-shadow: inset 3px 0 var(--o);
+}
+#chapters [aria-current="true"] time {
+  color: #a84200;
+}
+.live {
+  margin: 26px 0 48px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.moment {
+  justify-content: flex-start;
+  font-size: 15px;
+}
+.moment span {
+  font-size: 14px;
+  color: var(--mute);
+}
+.moment output {
+  font: 700 20px var(--mono);
+  margin-left: 6px;
+}
+.teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 19px 0;
+  gap: 20px;
+}
+.teams > div {
+  border-left: 3px solid var(--o);
+  padding-left: 15px;
+}
+.teams > div + div {
+  border-color: #469bcf;
+}
+.teams h3 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.teams p {
+  font-size: 15px;
+  margin-top: 4px;
+}
+.source {
+  font-size: 13px;
+  color: var(--mute);
+}
+.info {
+  border-top: 2px solid var(--ink);
+  padding: 37px 0 54px;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 4%;
+}
+.info h2 {
+  font-size: clamp(29px, 3vw, 43px);
+  letter-spacing: -0.04em;
+}
+.copy h3 {
+  font-size: 21px;
+  letter-spacing: -0.015em;
+  margin: 28px 0 9px;
+}
+.copy p + p {
+  margin-top: 12px;
+}
+@media (max-width: 1000px) {
+  .watch-grid {
+    grid-template-columns: minmax(0, 1fr) 28%;
+    gap: 2%;
+  }
+  #chapters button {
+    padding: 7px;
+    font-size: 14px;
+    min-height: 0;
+  }
+  #chapters small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 850px) {
+  .introline {
+    padding: 27px 0 21px;
+  }
+  .watch-grid {
+    display: block;
+  }
+  aside {
+    margin-top: 25px;
+  }
+  #chapters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+  #chapters button {
+    min-height: 52px;
+    padding: 7px 10px;
+  }
+  .info {
+    display: block;
+    padding: 30px 0;
+  }
+  .info h2 {
+    margin-bottom: 16px;
+  }
+  .teams {
+    grid-template-columns: 1fr;
+  }
+  .introline p,
+  .copy p {
+    font-size: 15px;
+  }
+  .live {
+    margin: 24px 0 32px;
+  }
+}
+@media (max-width: 600px) {
+  h1 {
+    font-size: clamp(28px, 8.7vw, 45px);
+  }
+  #cinema {
+    border-radius: 7px;
+  }
+  .buttons {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .controlbar {
+    padding: 0 9px 5px;
+  }
+  .buttons button,
+  .buttons select {
+    min-width: 21px;
+    padding: 0 2px;
+  }
+  .time {
+    font-size: 11px;
+  }
+  .under {
+    font-size: 12px;
+  }
+  #spoken {
+    display: block;
+    margin-top: 14px;
+    min-height: 3.4em;
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  #chapters {
+    gap: 0 7px;
+  }
+  #chapters small {
+    display: none;
+  }
+  #chapters button {
+    font-size: 13px;
+    min-height: 46px;
+    padding: 7px;
+  }
+  #chapters time {
+    font-size: 11px;
+  }
+  .teams {
+    gap: 14px;
+  }
+  .teams h3 {
+    font-size: 15px;
+  }
+  .teams p {
+    font-size: 13px;
+  }
+  .moment {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .moment span {
+    font-size: 12px;
+  }
+  .moment output {
+    font-size: 16px;
+  }
+  .copy h3 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 370px) {
+  .buttons {
+    gap: 3px;
+  }
+  #chapters button {
+    font-size: 12px;
+  }
+  .teams p {
+    font-size: 12px;
+  }
+}
+.film-links,
+.clips {
+  display: flex;
+  gap: 10px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.clips {
+  margin-top: 15px;
+  gap: 8px;
+}
+.clips button {
+  font-size: 13px;
+  font-weight: 600;
+  background: #edede7;
+  border-radius: 5px;
+  padding: 8px 13px;
+}
+.clips button:hover {
+  background: #f9e2cf;
+  color: #9b3e06;
+}
+.choices {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  text-align: left;
+  margin: 20px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.choices :is(td, th) {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.choices thead th {
+  font-size: 13px;
+  color: #56585a;
+}
+.choices .picked {
+  background: #f8e8da;
+}
+.choices .picked th {
+  box-shadow: inset 3px 0 var(--o);
+}
+.tactics th:first-child {
+  width: 20%;
+}
+.tactics td {
+  width: 40%;
+}
+.tactics thead th:nth-child(2) {
+  color: #a54306;
+}
+.tactics thead th:nth-child(3) {
+  color: #175c8b;
+}
+@media (max-width: 640px) {
+  .under {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .choices {
+    font-size: 13px;
+  }
+  .choices :is(th, td) {
+    padding: 9px 5px;
+  }
+  .choices thead th {
+    font-size: 12px;
+  }
+  .choices:not(.tactics) :is(th, td):is(:nth-child(2), :nth-child(3)) {
+    width: 20%;
+    text-align: center;
+  }
+  .tactics th:first-child {
+    width: 22%;
+  }
+  .tactics td {
+    width: 39%;
+  }
+  .clips button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+
+#language {
+  font-weight: 650;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.shortcuts {
+  gap: 18px;
+}
+:lang(en) .introline p {
+  max-width: 885px;
+  line-height: 1.55;
+}
+html[lang="en"] .info h2 {
+  line-height: 1.14;
+}
+html[lang="en"] .copy p {
+  line-height: 1.68;
+}
+html[lang="en"] .teams p {
+  font-size: 14px;
+}
+html[lang="en"] .copy h3 {
+  line-height: 1.25;
+}
+@media (max-width: 960px) {
+  nav .navlinks {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .shortcuts {
+    gap: 10px;
+  }
+  .navlast {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  #language {
+    font-size: 13px;
+  }
+  .film-links {
+    gap: 12px;
+  }
+  html[lang="en"] #chapters time {
+    margin-left: 4px;
+  }
+  html[lang="en"] .tactics :is(td, th) {
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  html[lang="en"] .tactics th:first-child {
+    width: 26%;
+  }
+  html[lang="en"] .tactics td {
+    width: 37%;
+  }
+  html[lang="en"] .moment {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 400px) {
+  html[lang="en"] #chapters button {
+    font-size: 12px;
+  }
+  html[lang="en"] .buttons {
+    gap: 4px;
+  }
+  html[lang="en"] #full {
+    font-size: 11px;
+  }
+  html[lang="en"] .navlast {
+    display: none;
+  }
+  html[lang="zh-CN"] .navlast {
+    display: none;
+  }
+  html[lang="en"] .teams p {
+    font-size: 12px;
+  }
+}

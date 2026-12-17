@@ -1,0 +1,44 @@
+{
+  "game": "Open rush and unlock small biters before turrets. Hand-feed nests and send them individually, concentrating pressure on one lane before rotating. Every 60 seconds check nest output, ammunition, incoming enemies and both silos. Switch hand-feeding to ammo if guns are running dry or silo HP is falling. Restore nest feeding when defenses stabilize.",
+  "learning": "Log first nest dispatch, cumulative nests sent at 600 seconds, and the first sustained silo HP loss. Trace late dispatches through research timing, ingredient stocks and assembler queues. Trace HP loss through turret coverage and ammunition. Change one policy setting per rematch and compare the same checkpoints against the same opposing opening.",
+  "policy": {
+    "opening": "rush",
+    "mine": "iron-ore",
+    "tech": [
+      "small-biter",
+      "gun-turret",
+      "logistic-science-pack",
+      "adrenaline",
+      "military",
+      "physical-projectile-damage-1",
+      "weapon-shooting-speed-1",
+      "medium-biter"
+    ],
+    "edges": [
+      "W",
+      "N",
+      "S",
+      "E"
+    ],
+    "guns": 8,
+    "ammo": 24,
+    "guard": 0,
+    "radius": 14,
+    "lane": 3,
+    "cluster": 8,
+    "batch": 1,
+    "build": [],
+    "reason": "Rush gives twelve nest assemblers an early start. Iron mining supports sustained ammunition and production, while single-nest dispatch keeps pressure on the enemy perimeter.",
+    "drills": 4,
+    "alarm": 12,
+    "emergency": 16,
+    "supply": "nests",
+    "repair": true
+  },
+  "prediction": {
+    "metric": "sent",
+    "op": ">=",
+    "value": 18
+  },
+  "source": null
+}

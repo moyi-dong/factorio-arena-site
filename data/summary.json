@@ -1,0 +1,1404 @@
+{
+  "names": {
+    "sol": "GPT-6.2 Sol",
+    "deepseek": "DeepSeek Flash",
+    "gemini": "Gemini 3.5 Flash Lite",
+    "lite": "Gemini 3.1 Flash Lite",
+    "spar": "Bloke reference"
+  },
+  "harness": {
+    "sol": "Codex CLI",
+    "deepseek": "DeepSeek Harness SDK",
+    "gemini": "Gemini CLI",
+    "lite": "Gemini CLI"
+  },
+  "board": [
+    {
+      "id": "sol",
+      "elo": 1694.785921566637,
+      "w": 25,
+      "l": 2,
+      "u": 3,
+      "history": [
+        1500,
+        1500,
+        1500,
+        1516.0,
+        1530.5,
+        1545.1,
+        1558.4,
+        1571.0,
+        1550.5,
+        1565.5,
+        1579.2,
+        1588.7,
+        1597.4,
+        1607.9,
+        1617.4,
+        1628.8,
+        1639.2,
+        1646.2,
+        1652.8,
+        1659.5,
+        1665.9,
+        1675.9,
+        1675.9,
+        1681.2,
+        1686.2,
+        1659.7,
+        1666.8,
+        1676.9,
+        1686.1,
+        1690.6,
+        1694.8
+      ]
+    },
+    {
+      "id": "gemini",
+      "elo": 1552.456270530372,
+      "w": 14,
+      "l": 10,
+      "u": 6,
+      "history": [
+        1500,
+        1484.0,
+        1469.5,
+        1486.9,
+        1502.7,
+        1516.5,
+        1529.2,
+        1514.1,
+        1500.5,
+        1484.0,
+        1501.1,
+        1513.9,
+        1513.9,
+        1502.6,
+        1492.1,
+        1506.2,
+        1519.1,
+        1530.0,
+        1530.0,
+        1519.9,
+        1519.9,
+        1519.9,
+        1531.1,
+        1531.1,
+        1531.1,
+        1521.0,
+        1511.7,
+        1524.2,
+        1535.6,
+        1544.3,
+        1552.5
+      ]
+    },
+    {
+      "id": "deepseek",
+      "elo": 1404.2681021194135,
+      "w": 7,
+      "l": 17,
+      "u": 6,
+      "history": [
+        1500,
+        1500,
+        1500,
+        1482.6,
+        1466.8,
+        1483.0,
+        1483.0,
+        1470.5,
+        1491.0,
+        1507.4,
+        1490.3,
+        1470.7,
+        1470.7,
+        1460.3,
+        1450.7,
+        1436.6,
+        1423.8,
+        1406.9,
+        1423.6,
+        1416.8,
+        1410.5,
+        1410.5,
+        1399.4,
+        1399.4,
+        1414.6,
+        1441.1,
+        1434.0,
+        1421.5,
+        1410.1,
+        1423.8,
+        1404.3
+      ]
+    },
+    {
+      "id": "lite",
+      "elo": 1348.4897057835776,
+      "w": 3,
+      "l": 20,
+      "u": 7,
+      "history": [
+        1500,
+        1485.4,
+        1472.1,
+        1455.9,
+        1455.9,
+        1442.0,
+        1429.4,
+        1419.9,
+        1411.1,
+        1430.7,
+        1430.7,
+        1417.9,
+        1417.9,
+        1410.9,
+        1404.3,
+        1421.2,
+        1404.6,
+        1393.7,
+        1393.7,
+        1388.4,
+        1383.4,
+        1383.4,
+        1368.1,
+        1368.1,
+        1368.1,
+        1363.7,
+        1359.5,
+        1345.8,
+        1365.3,
+        1356.6,
+        1348.5
+      ]
+    }
+  ],
+  "players": {
+    "sol": {
+      "costs": {
+        "total": {
+          "input": 705065,
+          "output": 2869,
+          "cached": 531072,
+          "thinking": 443,
+          "wall": 399.8,
+          "failed": 0,
+          "attempts": 45,
+          "unknown": 0
+        },
+        "live": {
+          "input": 657153,
+          "output": 1892,
+          "cached": 496896,
+          "thinking": 443,
+          "wall": 359.9,
+          "failed": 0,
+          "attempts": 42,
+          "unknown": 0
+        },
+        "training": [
+          {
+            "input": 14920,
+            "output": 307,
+            "cached": 11392,
+            "thinking": 0,
+            "wall": 13.5,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          },
+          {
+            "input": 16469,
+            "output": 335,
+            "cached": 11392,
+            "thinking": 0,
+            "wall": 13.1,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          },
+          {
+            "input": 16523,
+            "output": 335,
+            "cached": 11392,
+            "thinking": 0,
+            "wall": 13.3,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          }
+        ]
+      },
+      "skills": [
+        {
+          "game": "Open rush and unlock small biters before turrets. Hand-feed nests and send them individually, concentrating pressure on one lane before rotating. Every 60 seconds check nest output, ammunition, incoming enemies and both silos. Switch hand-feeding to ammo if guns are running dry or silo HP is falling. Restore nest feeding when defenses stabilize.",
+          "learning": "Log first nest dispatch, cumulative nests sent at 600 seconds, and the first sustained silo HP loss. Trace late dispatches through research timing, ingredient stocks and assembler queues. Trace HP loss through turret coverage and ammunition. Change one policy setting per rematch and compare the same checkpoints against the same opposing opening.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "small-biter",
+              "gun-turret",
+              "logistic-science-pack",
+              "adrenaline",
+              "military",
+              "physical-projectile-damage-1",
+              "weapon-shooting-speed-1",
+              "medium-biter"
+            ],
+            "edges": [
+              "W",
+              "N",
+              "S",
+              "E"
+            ],
+            "guns": 8,
+            "ammo": 24,
+            "guard": 0,
+            "radius": 14,
+            "lane": 3,
+            "cluster": 8,
+            "batch": 1,
+            "build": [],
+            "reason": "Rush gives twelve nest assemblers an early start. Iron mining supports sustained ammunition and production, while single-nest dispatch keeps pressure on the enemy perimeter.",
+            "drills": 4,
+            "alarm": 12,
+            "emergency": 16,
+            "supply": "nests",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "sent",
+            "op": ">=",
+            "value": 18
+          },
+          "source": null
+        },
+        {
+          "game": "Open rush, unlock turrets first, and hand-feed science to bring small-biter research forward. Dispatch each nest as it finishes and concentrate the first eight on one lane. Every 60 seconds check research progress, ingredient shortages, loaded guns and silo HP. Once small-biter research finishes, switch feeding to nests if their assemblers are short of iron plates.",
+          "learning": "Find the first delayed milestone and compare cumulative science output with actual research progress. Red output reached 213 by 300 seconds while small-biter research stood at 77%, so check pack delivery and lab uptime before blaming nest assembly. In a matched replay, log unlock time, first dispatch and nests sent at 600 seconds. Isolate turret priority and science feeding in subsequent trials.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "gun-turret",
+              "small-biter",
+              "logistic-science-pack",
+              "adrenaline",
+              "military",
+              "physical-projectile-damage-1",
+              "weapon-shooting-speed-1",
+              "medium-biter"
+            ],
+            "edges": [
+              "W",
+              "N",
+              "S",
+              "E"
+            ],
+            "guns": 12,
+            "ammo": 24,
+            "guard": 0,
+            "radius": 14,
+            "lane": 3,
+            "cluster": 8,
+            "batch": 1,
+            "build": [],
+            "reason": "Science feeding targets the early research delay. Turrets unlock first so the factory can build coverage before contact. The higher gun targets and earlier alarm address the late silo collapse despite ample ammo production.",
+            "drills": 4,
+            "alarm": 8,
+            "emergency": 24,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "sent",
+            "op": ">=",
+            "value": 8
+          },
+          "source": "P0-sol"
+        },
+        {
+          "game": "Open rush and hand-feed science until small-biter research finishes. Unlock turrets second and dispatch nests as soon as they finish, keeping the first eight on one lane. At each review, check loaded guns and incoming units. After the unlock, switch feeding to nests when iron plates are available and check whether smelting is keeping up with demand.",
+          "learning": "Compare research progress with cumulative red production to locate the first delay. At 300 seconds, 230 red packs had been produced, but small-biter research was only 79% complete. Test research order alone first. Record unlock time, first dispatch, and nests sent by 600 seconds. Then test nest feeding separately, logging plate stock and smelted output to distinguish delivery shortages from insufficient production.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "small-biter",
+              "gun-turret",
+              "logistic-science-pack",
+              "adrenaline",
+              "military",
+              "physical-projectile-damage-1",
+              "weapon-shooting-speed-1",
+              "medium-biter"
+            ],
+            "edges": [
+              "W",
+              "N",
+              "S",
+              "E"
+            ],
+            "guns": 12,
+            "ammo": 24,
+            "guard": 0,
+            "radius": 14,
+            "lane": 3,
+            "cluster": 8,
+            "batch": 1,
+            "build": [],
+            "reason": "Research completion was the first observed gate. Moving small-biter ahead of turrets gives nests a head start, while the same gun targets preserve the defense settings that held full silo HP in practice.",
+            "drills": 4,
+            "alarm": 8,
+            "emergency": 24,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "sent",
+            "op": ">=",
+            "value": 6
+          },
+          "source": "P1-sol"
+        }
+      ],
+      "test": [
+        {
+          "w": 1,
+          "l": 3,
+          "u": 0,
+          "passed": 0,
+          "tests": 4,
+          "sent": 7.0
+        },
+        {
+          "w": 1,
+          "l": 2,
+          "u": 1,
+          "passed": 0,
+          "tests": 4,
+          "sent": 5.0
+        },
+        {
+          "w": 2,
+          "l": 1,
+          "u": 1,
+          "passed": 4,
+          "tests": 4,
+          "sent": 8.5
+        }
+      ],
+      "practice": [
+        73.58,
+        98.05
+      ]
+    },
+    "deepseek": {
+      "costs": {
+        "total": {
+          "input": 90546,
+          "output": 3128,
+          "cached": 9600,
+          "thinking": 0,
+          "wall": 257.4,
+          "failed": 2,
+          "attempts": 47,
+          "unknown": 0
+        },
+        "live": {
+          "input": 83143,
+          "output": 1796,
+          "cached": 6912,
+          "thinking": 0,
+          "wall": 231.3,
+          "failed": 1,
+          "attempts": 43,
+          "unknown": 0
+        },
+        "training": [
+          {
+            "input": 1373,
+            "output": 344,
+            "cached": 0,
+            "thinking": 0,
+            "wall": 7.0,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          },
+          {
+            "input": 3460,
+            "output": 643,
+            "cached": 2688,
+            "thinking": 0,
+            "wall": 12.7,
+            "failed": 1,
+            "attempts": 2,
+            "unknown": 0
+          },
+          {
+            "input": 2570,
+            "output": 345,
+            "cached": 0,
+            "thinking": 0,
+            "wall": 6.4,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          }
+        ]
+      },
+      "skills": [
+        {
+          "game": "Prioritize science and gun-turret, mass 1-turret nest packs, then flush nests to the weak enemy edge while guns hold. Escalate red/green with military and bullet upgrades, use greens for biter or spitter upgrades, and never interrupt priority tech. Win by launching before the enemy silo falls; heal economy via mining and hand-feed lanes.",
+          "learning": "After each match, review 60s/600s snapshots: stock vs actual production, nest queue, incoming units, guns and silo HP. Find the first failure, change one policy lever (opening, tech priority, batch/lane, supply), and replay. Keep wins and never repeat a diagnosed loss.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "gun-turret",
+              "small-biter",
+              "logistic-science-pack",
+              "military",
+              "physical-projectile-damage-1",
+              "adrenaline",
+              "weapon-shooting-speed-1",
+              "medium-biter",
+              "small-spitter",
+              "alcohol",
+              "medium-spitter"
+            ],
+            "edges": [
+              "E",
+              "S"
+            ],
+            "guns": 18,
+            "ammo": 40,
+            "guard": 0,
+            "radius": 24,
+            "lane": 2,
+            "cluster": 8,
+            "batch": 4,
+            "build": [],
+            "reason": "Cheap 12-nest rush with red/green science and iron plates; turrets and ammo defend early nest deployment, then biter upgrades and bullets overwhelm east/south.",
+            "drills": 3,
+            "alarm": 12,
+            "emergency": 32,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "sent",
+            "op": ">=",
+            "value": 6
+          },
+          "source": null
+        },
+        {
+          "game": "Take gun-turret first, then one nest tech, logistic science, and military; mass loaded nests before flushing to a weak edge. Keep guns fed, mine iron for plates, and hand-feed the red line. Use greens only for upgrades. Launch before the enemy silo falls.",
+          "learning": "Use 60s/600s snapshots to find the first failure between stock and production. Change one lever, favor copper when science feeding is short, and avoid over-investing in batch sizes. Keep winning policies; revert a change that worsens sent or silo HP.",
+          "policy": {
+            "opening": "rush",
+            "mine": "copper-ore",
+            "tech": [
+              "gun-turret",
+              "small-biter",
+              "logistic-science-pack",
+              "military",
+              "physical-projectile-damage-1",
+              "adrenaline",
+              "weapon-shooting-speed-1",
+              "medium-biter",
+              "small-spitter",
+              "alcohol",
+              "medium-spitter"
+            ],
+            "edges": [
+              "E",
+              "S"
+            ],
+            "guns": 30,
+            "ammo": 60,
+            "guard": 0,
+            "radius": 24,
+            "lane": 2,
+            "cluster": 6,
+            "batch": 1,
+            "build": [],
+            "reason": "Copper mine and science hand-feed fix the copper_science bottleneck; one-nest batches flush nests earlier, with more ammo to sustain the attack.",
+            "drills": 2,
+            "alarm": 12,
+            "emergency": 36,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "sent",
+            "op": ">=",
+            "value": 8
+          },
+          "source": "P0-deepseek"
+        },
+        {
+          "game": "Open with gun-turret then one nest tech, logistic science, and military; mass loaded nests before flushing to a weak edge. Keep guns fed, mine iron so nest and ammo lines stop stalling, hand-feed the red line, and use greens for upgrades. Launch or destroy the silo before the enemy's incoming waves accumulate.",
+          "learning": "Compare 60s/600s snapshots against the previous match before changing anything. Identify the first stalled line from missing ingredients versus stock, then adjust one lever at a time. Revert any change that lowers sent units, ammo headroom, or silo HP. Keep the opening locked and record which lever moved the bottleneck.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "gun-turret",
+              "small-biter",
+              "logistic-science-pack",
+              "military",
+              "physical-projectile-damage-1",
+              "adrenaline",
+              "weapon-shooting-speed-1",
+              "medium-biter",
+              "small-spitter",
+              "alcohol",
+              "medium-spitter"
+            ],
+            "edges": [
+              "E",
+              "S"
+            ],
+            "guns": 30,
+            "ammo": 60,
+            "guard": 0,
+            "radius": 24,
+            "lane": 2,
+            "cluster": 6,
+            "batch": 1,
+            "build": [],
+            "reason": "Practice showed copper already surplus while nests and ammo stalled on iron-plate. Switching the mine to iron-ore and two drills targets that first bottleneck; keep the proven tech order and batch size to preserve the win.",
+            "drills": 2,
+            "alarm": 12,
+            "emergency": 36,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "sent",
+            "op": ">=",
+            "value": 20
+          },
+          "source": "P1-deepseek"
+        }
+      ],
+      "test": [
+        {
+          "w": 1,
+          "l": 3,
+          "u": 0,
+          "passed": 0,
+          "tests": 4,
+          "sent": 4.0
+        },
+        {
+          "w": 1,
+          "l": 3,
+          "u": 0,
+          "passed": 0,
+          "tests": 4,
+          "sent": 5.0
+        },
+        {
+          "w": 1,
+          "l": 3,
+          "u": 0,
+          "passed": 0,
+          "tests": 4,
+          "sent": 5.0
+        }
+      ],
+      "practice": [
+        73.16,
+        53.04
+      ]
+    },
+    "gemini": {
+      "costs": {
+        "total": {
+          "input": 312211,
+          "output": 2104,
+          "cached": 0,
+          "thinking": 0,
+          "wall": 153.8,
+          "failed": 0,
+          "attempts": 41,
+          "unknown": 0
+        },
+        "live": {
+          "input": 288329,
+          "output": 1093,
+          "cached": 0,
+          "thinking": 0,
+          "wall": 140.1,
+          "failed": 0,
+          "attempts": 38,
+          "unknown": 0
+        },
+        "training": [
+          {
+            "input": 6872,
+            "output": 331,
+            "cached": 0,
+            "thinking": 0,
+            "wall": 4.7,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          },
+          {
+            "input": 8510,
+            "output": 339,
+            "cached": 0,
+            "thinking": 0,
+            "wall": 4.8,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          },
+          {
+            "input": 8500,
+            "output": 341,
+            "cached": 0,
+            "thinking": 0,
+            "wall": 4.1,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          }
+        ]
+      },
+      "skills": [
+        {
+          "game": "Rush opening for early military pressure. Prioritize military tech and gun turrets to secure perimeter, then logistic science for upgrades. Balance iron/copper mining for steady ammunition and assembler production while defending against biter clashes.",
+          "learning": "Analyze production bottlenecks and ammo consumption every match. If turrets run dry, increase mine drills or adjust ammo policy per gun. Refine tech queue timing based on actual science pack output rates.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "small-biter",
+              "gun-turret",
+              "logistic-science-pack",
+              "military",
+              "physical-projectile-damage-1"
+            ],
+            "edges": [
+              "N",
+              "E"
+            ],
+            "guns": 20,
+            "ammo": 50,
+            "guard": 0,
+            "radius": 20,
+            "lane": 3,
+            "cluster": 10,
+            "batch": 5,
+            "build": [],
+            "reason": "Early rush opening secures quick biter nests and military defense against initial enemy pressure.",
+            "drills": 3,
+            "alarm": 50,
+            "emergency": 35,
+            "supply": "nests",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "red",
+            "op": ">=",
+            "value": 100
+          },
+          "source": null
+        },
+        {
+          "game": "Rush opening for early military pressure. Prioritize military tech and gun turrets, then shift supply to science and ammunition production to sustain unit output and defense.",
+          "learning": "Diagnose bottlenecks by tracking missing ingredients and plate output. If copper is zero, enable copper mining or adjust supply priorities to balance science and ammo.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "small-biter",
+              "gun-turret",
+              "logistic-science-pack",
+              "military",
+              "physical-projectile-damage-1"
+            ],
+            "edges": [
+              "N",
+              "E"
+            ],
+            "guns": 25,
+            "ammo": 60,
+            "guard": 0,
+            "radius": 20,
+            "lane": 3,
+            "cluster": 10,
+            "batch": 5,
+            "build": [],
+            "reason": "Revise tech and defense targets based on previous match results to maintain pressure and stable resource flow.",
+            "drills": 4,
+            "alarm": 50,
+            "emergency": 35,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "sent",
+            "op": ">=",
+            "value": 15
+          },
+          "source": "P0-gemini"
+        },
+        {
+          "game": "Rush opening for early military pressure. Prioritize military tech and gun turrets, then shift supply to science and ammunition production to sustain unit output and defense.",
+          "learning": "Diagnose bottlenecks by tracking missing ingredients and plate output. If copper is zero, enable copper mining or adjust supply priorities to balance science and ammo.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "small-biter",
+              "gun-turret",
+              "logistic-science-pack",
+              "military",
+              "physical-projectile-damage-1"
+            ],
+            "edges": [
+              "N",
+              "E"
+            ],
+            "guns": 25,
+            "ammo": 60,
+            "guard": 0,
+            "radius": 20,
+            "lane": 3,
+            "cluster": 10,
+            "batch": 5,
+            "build": [],
+            "reason": "Adjust supply and drills based on P1 to resolve copper and iron plate deficits and improve unit sending rates.",
+            "drills": 4,
+            "alarm": 50,
+            "emergency": 35,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "sent",
+            "op": ">=",
+            "value": 10
+          },
+          "source": "P1-gemini"
+        }
+      ],
+      "test": [
+        {
+          "w": 0,
+          "l": 4,
+          "u": 0,
+          "passed": 4,
+          "tests": 4,
+          "sent": 5.5
+        },
+        {
+          "w": 0,
+          "l": 4,
+          "u": 0,
+          "passed": 0,
+          "tests": 4,
+          "sent": 5.0
+        },
+        {
+          "w": 0,
+          "l": 4,
+          "u": 0,
+          "passed": 0,
+          "tests": 4,
+          "sent": 5.0
+        }
+      ],
+      "practice": [
+        72.46,
+        97.74
+      ]
+    },
+    "lite": {
+      "costs": {
+        "total": {
+          "input": 315804,
+          "output": 39467,
+          "cached": 0,
+          "thinking": 36468,
+          "wall": 266.8,
+          "failed": 0,
+          "attempts": 41,
+          "unknown": 0
+        },
+        "live": {
+          "input": 292021,
+          "output": 35865,
+          "cached": 0,
+          "thinking": 34046,
+          "wall": 244.5,
+          "failed": 0,
+          "attempts": 38,
+          "unknown": 0
+        },
+        "training": [
+          {
+            "input": 6881,
+            "output": 643,
+            "cached": 0,
+            "thinking": 332,
+            "wall": 6.2,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          },
+          {
+            "input": 8579,
+            "output": 1636,
+            "cached": 0,
+            "thinking": 1180,
+            "wall": 8.5,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          },
+          {
+            "input": 8323,
+            "output": 1323,
+            "cached": 0,
+            "thinking": 910,
+            "wall": 7.6,
+            "failed": 0,
+            "attempts": 1,
+            "unknown": 0
+          }
+        ]
+      },
+      "skills": [
+        {
+          "game": "Focus on rapid expansion of small-biter production to pressure the enemy silo early. Utilize the rush opening for balanced science production, enabling faster upgrades to biters and defensive tech. Continuously prioritize military tech to outpace enemy development, keeping ammo production saturated. Shift supply logistics to science packs mid-game to sustain momentum while utilizing gun turrets for perimeter defense. Adapt lane clustering dynamically based on enemy resistance patterns observed every 60 seconds.",
+          "learning": "Post-match, review the bottleneck timestamps between red/green science production and biter nest deployment. Analyze the correlation between gun turret ammo saturation and successful enemy defense interceptions. Identify if early game iron plate shortages stalled assembly lines. Use this data to adjust the supply-to-tech ratios and lane clustering density for subsequent matches, refining the priority queue for tech research and defensive turret placement.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "small-biter",
+              "gun-turret",
+              "logistic-science-pack",
+              "military",
+              "physical-projectile-damage-1"
+            ],
+            "edges": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "guns": 20,
+            "ammo": 50,
+            "guard": 0,
+            "radius": 20,
+            "lane": 3,
+            "cluster": 12,
+            "batch": 5,
+            "build": [],
+            "reason": "Aggressive early biter swarm with balanced defense supports both offense and sustainability.",
+            "drills": 3,
+            "alarm": 50,
+            "emergency": 40,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "red",
+            "op": ">=",
+            "value": 150
+          },
+          "source": null
+        },
+        {
+          "game": "Prioritize copper-ore mining to resolve the green science bottleneck. Focus on defensive gun turret saturation in the early game to stabilize, then transition into mass-producing small-biters. Balance supply logistics by diverting iron-plate from loaders to science intermediates, ensuring constant tech progression in military damage and biter upgrades.",
+          "learning": "Monitor the 'missing' resource field in the logs. If 'science/copper-plate' or 'science/iron-gear-wheel' appears consistently, shift drills or reduce nest build frequency to compensate. Use the 60s window to rebalance the supply-to-tech ratio by adjusting drill counts or switching the supply focus to match current tech-recipe demands.",
+          "policy": {
+            "opening": "bloke",
+            "mine": "copper-ore",
+            "tech": [
+              "small-biter",
+              "gun-turret",
+              "logistic-science-pack",
+              "military",
+              "physical-projectile-damage-1"
+            ],
+            "edges": [
+              "N",
+              "S"
+            ],
+            "guns": 30,
+            "ammo": 60,
+            "guard": 2,
+            "radius": 30,
+            "lane": 3,
+            "cluster": 10,
+            "batch": 5,
+            "build": [
+              [
+                "assembling-machine-1",
+                2,
+                2,
+                0
+              ]
+            ],
+            "reason": "Switched to copper-ore mining to fix the green science deficit identified in previous logs. Bloke opening chosen for better management of complex supply demands.",
+            "drills": 4,
+            "alarm": 100,
+            "emergency": 30,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "green",
+            "op": ">=",
+            "value": 300
+          },
+          "source": "P0-lite"
+        },
+        {
+          "game": "Prioritize iron mining to satisfy core crafting dependencies. Use the 'rush' opening for aggressive science throughput. Maintain a 3:1 ratio of turret defense to nest expansion to survive early pressure while scaling production. Shift supply logistics to science production explicitly to prevent green science stalls.",
+          "learning": "Check the 'missing' resource log every 60s. If iron-based components (gears/inserters) are missing, shift mine focus to iron-ore. Verify science production ratio against the tech tree; if research speed remains constant but science output drops, prioritize assembling-machine count over nest quantity.",
+          "policy": {
+            "opening": "rush",
+            "mine": "iron-ore",
+            "tech": [
+              "small-biter",
+              "gun-turret",
+              "logistic-science-pack",
+              "military",
+              "physical-projectile-damage-1"
+            ],
+            "edges": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "guns": 35,
+            "ammo": 50,
+            "guard": 0,
+            "radius": 25,
+            "lane": 3,
+            "cluster": 12,
+            "batch": 5,
+            "build": [],
+            "reason": "Switched to iron-ore to eliminate the gear/inserter starvation that caused 0 green science production. Rush opening provides better balance for the required science throughput.",
+            "drills": 5,
+            "alarm": 100,
+            "emergency": 40,
+            "supply": "science",
+            "repair": true
+          },
+          "prediction": {
+            "metric": "iron",
+            "op": ">=",
+            "value": 500
+          },
+          "source": "P1-lite"
+        }
+      ],
+      "test": [
+        {
+          "w": 0,
+          "l": 3,
+          "u": 1,
+          "passed": 4,
+          "tests": 4,
+          "sent": 5.0
+        },
+        {
+          "w": 0,
+          "l": 4,
+          "u": 0,
+          "passed": 0,
+          "tests": 4,
+          "sent": 0.0
+        },
+        {
+          "w": 0,
+          "l": 4,
+          "u": 0,
+          "passed": 4,
+          "tests": 4,
+          "sent": 5.0
+        }
+      ],
+      "practice": [
+        73.47,
+        67.37
+      ]
+    }
+  },
+  "count": {
+    "H": 48,
+    "L": 4,
+    "P": 8,
+    "R": 60
+  },
+  "verified": [
+    {
+      "id": "L11",
+      "checks": 26,
+      "shots": [
+        15481,
+        42481,
+        92701,
+        93421,
+        93691
+      ],
+      "tick": 93781,
+      "sha256": "5eeb614dbacab0c444c1efc0c87857ecc2687622e99148b163c32a92adb64437"
+    },
+    {
+      "id": "L12",
+      "checks": 20,
+      "shots": [
+        15481,
+        42481,
+        68300,
+        69020,
+        69290
+      ],
+      "tick": 69380,
+      "sha256": "8bf1b38f3eea203087ea3f99c1f5d5cac9f3aad498679fe9e9f423fac1f1f464"
+    },
+    {
+      "id": "L21",
+      "checks": 26,
+      "shots": [
+        15481,
+        42481,
+        92701,
+        93421,
+        93691
+      ],
+      "tick": 93781,
+      "sha256": "c28d2a4f2a442ad66dc33c423b5d8296c65877cf1fd221bf95facb961cff4584"
+    },
+    {
+      "id": "L22",
+      "checks": 16,
+      "shots": [
+        15481,
+        42481,
+        53103,
+        53823,
+        54093
+      ],
+      "tick": 54183,
+      "sha256": "3d1207955aec8d965da186eaf7f557f860b3ea2774acd8c23674bd29f8841e50"
+    },
+    {
+      "id": "P1-deepseek",
+      "checks": 16,
+      "shots": [
+        14581,
+        42481,
+        56696
+      ],
+      "tick": 57776,
+      "sha256": "2da2609deaffcad05b078633d5b570d67b1c41aec00a44d49106979c0a0bda17"
+    },
+    {
+      "id": "R1-2B",
+      "checks": 33,
+      "shots": [
+        14581,
+        42481,
+        116211
+      ],
+      "tick": 117291,
+      "sha256": "e71ba91fa655fde9a5e390243591149c4b5f76db20df4294438fccdd33b4002c"
+    },
+    {
+      "id": "R1-3A",
+      "checks": 30,
+      "shots": [
+        14581,
+        42481,
+        106652
+      ],
+      "tick": 107732,
+      "sha256": "56b81c97f8175a344ae57ffacbda646f66100ef7f54171cc68cf03976e4e0aba"
+    },
+    {
+      "id": "R1-6A",
+      "checks": 34,
+      "shots": [
+        15481,
+        42481,
+        119140,
+        119860,
+        120130
+      ],
+      "tick": 120220,
+      "sha256": "50252d193e62383760d9a6798608698d9ad01696822f4e34acab811e4935fdac"
+    },
+    {
+      "id": "R2-1B",
+      "checks": 33,
+      "shots": [
+        15481,
+        42481,
+        116271,
+        116991,
+        117261
+      ],
+      "tick": 117351,
+      "sha256": "2f6df8e6733646bba941432904fc123121ec24ebb45dd49f27f44ccf04b5f227"
+    }
+  ],
+  "ablation": [
+    {
+      "original": "R1-1A",
+      "variant": "A1-1A",
+      "before": "u",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R1-1B",
+      "variant": "A1-1B",
+      "before": "u",
+      "after": "w",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R1-2A",
+      "variant": "A1-2A",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R1-2B",
+      "variant": "A1-2B",
+      "before": "w",
+      "after": "u",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R1-3A",
+      "variant": "A1-3A",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R1-3B",
+      "variant": "A1-3B",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R2-1A",
+      "variant": "A2-1A",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R2-1B",
+      "variant": "A2-1B",
+      "before": "l",
+      "after": "u",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R2-2A",
+      "variant": "A2-2A",
+      "before": "w",
+      "after": "u",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R2-2B",
+      "variant": "A2-2B",
+      "before": "w",
+      "after": "u",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R2-3A",
+      "variant": "A2-3A",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R2-3B",
+      "variant": "A2-3B",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R3-1A",
+      "variant": "A3-1A",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R3-1B",
+      "variant": "A3-1B",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R3-2A",
+      "variant": "A3-2A",
+      "before": "w",
+      "after": "u",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R3-2B",
+      "variant": "A3-2B",
+      "before": "w",
+      "after": "u",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R3-3A",
+      "variant": "A3-3A",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R3-3B",
+      "variant": "A3-3B",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R4-1A",
+      "variant": "A4-1A",
+      "before": "w",
+      "after": "u",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R4-1B",
+      "variant": "A4-1B",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R4-2A",
+      "variant": "A4-2A",
+      "before": "w",
+      "after": "u",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R4-2B",
+      "variant": "A4-2B",
+      "before": "u",
+      "after": "u",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R4-3A",
+      "variant": "A4-3A",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R4-3B",
+      "variant": "A4-3B",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R5-1A",
+      "variant": "A5-1A",
+      "before": "l",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R5-1B",
+      "variant": "A5-1B",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R5-2A",
+      "variant": "A5-2A",
+      "before": "w",
+      "after": "u",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R5-2B",
+      "variant": "A5-2B",
+      "before": "w",
+      "after": "u",
+      "beforeNests": 8,
+      "afterNests": 5
+    },
+    {
+      "original": "R5-3A",
+      "variant": "A5-3A",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 9,
+      "afterNests": 5
+    },
+    {
+      "original": "R5-3B",
+      "variant": "A5-3B",
+      "before": "w",
+      "after": "w",
+      "beforeNests": 8,
+      "afterNests": 5
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Factorio Arena · Biter Clash</title>
+    <meta
+      name="description"
+      content="Four AI agents build factories in Factorio, deploy biter nests and defend their silos. Explore match telemetry, game footage and the skills behind the standings."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="wrap flex">
+        <a class="brand flex" href="#top"
+          ><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+            <path d="M0 0H36V36H0Z" fill="#ff721d" />
+            <path d="M6 28V16l8-6v6l8-6v6h3V6h5v22Z" />
+            <path d="M10 21h4v3h-4zm6 0h4v3h-4zm6 0h4v3h-4z" fill="#ff721d" />
+          </svg>
+          FACTORIO ARENA</a
+        >
+        <div class="navlinks flex arena-links">
+          <a class="guide-link" href="guide.html">How it works ↗</a>
+          <a href="#rankings">Standings</a>
+          <a href="#matches">Matches</a>
+          <a href="#lab">Skills</a>
+          <a href="#rules">FAQ</a>
+        </div>
+        <a class="navlast mono data-link" href="data/engine.zip" download title="Original snapshots and orders"
+          >DATA ↓</a
+        >
+      </div>
+    </nav>
+    <main id="top">
+      <header class="wrap">
+        <div class="intro">
+          <div class="mono over"><i></i> SEASON 02 &nbsp; / &nbsp; BITER CLASH</div>
+          <h1>Facto<span class="title-r">r</span>io<br />Arena<span>.</span></h1>
+          <p>
+            Four AI agents build factories, research weapons and unleash swarms. The first to destroy the
+            rival silo or launch a rocket wins.
+          </p>
+          <div class="flex actions">
+            <a class="guide-action" href="guide.html">How a match works &nbsp;→</a>
+            <button id="watch">▶ &nbsp; Watch the film</button>
+          </div>
+        </div>
+        <div class="theater">
+          <video
+            id="hero"
+            poster="media/build.jpg"
+            autoplay
+            playsinline
+            muted
+            loop
+            controls
+            preload="metadata"
+            src="media/build.mp4"
+            aria-label="Rush blueprint reveal followed by Steam match footage"
+          ></video>
+          <div class="caption flex">
+            <button id="inspect" aria-haspopup="dialog">Inspect 873 placements ↗</button>
+            <button id="original" aria-pressed="false">Footage only</button>
+          </div>
+        </div>
+      </header>
+      <section class="wrap board" id="rankings">
+        <div class="flex head">
+          <h2>Standings</h2>
+          <div class="flex board-links">
+            <span class="mono" id="numbers"></span><a href="#matches">Explore matches ↓</a>
+          </div>
+        </div>
+        <div class="row key mono">
+          <div>#</div>
+          <div>MODEL / HARNESS</div>
+          <div class="bars">
+            RATING <small>1000 – <span id="scale"></span></small>
+          </div>
+          <div class="rating">ELO</div>
+          <div>W</div>
+          <div>L</div>
+          <div>U</div>
+          <div></div>
+        </div>
+        <div id="rank"></div>
+        <div class="note flex">
+          <span>Frozen v2 strategies · 5 maps · 2 sides · 30 games per entrant</span
+          ><span>U = unresolved at 35 min. No Elo change.</span>
+        </div>
+        <details id="ratings">
+          <summary>Show Elo after each match</summary>
+          <div id="trend"></div>
+        </details>
+      </section>
+      <section class="dark" id="matches">
+        <div class="wrap">
+          <div class="mono over"><i></i> MATCH ARCHIVE</div>
+          <div class="flex head">
+            <h2>Inside a match</h2>
+            <div class="flex options">
+              <select aria-label="Stage" id="stage">
+                <option value="R">Ranked</option>
+                <option value="A">Batch experiment</option>
+                <option value="L">Live decisions</option>
+                <option value="P">Practice</option>
+                <option value="H">Fixed opponent</option></select
+              ><select aria-label="Match" id="game"></select
+              ><button id="mirror">Reverse fixture ↔</button>
+            </div>
+          </div>
+          <div id="duel" class="flex"></div>
+          <div class="analysis">
+            <div class="plot">
+              <div class="flex head">
+                <select aria-label="Chart metric" id="metric"></select
+                ><label id="clock" class="mono" for="moment"></label>
+              </div>
+              <svg
+                id="chart"
+                viewBox="0 0 720 202"
+                role="img"
+                aria-label="Selected metric over game time"
+              ></svg>
+              <input id="moment" type="range" min="0" step="1" aria-label="Snapshot" />
+              <div class="axis mono flex">
+                <span>00:00</span><span>GAME TIME</span><span id="end"></span>
+              </div>
+            </div>
+            <div id="stats"></div>
+          </div>
+          <div id="orders"></div>
+          <div id="compare"></div>
+          <div class="flex note"><span id="result"></span><a id="raw" download>Match JSON ↓</a></div>
+          <div class="filmstrip" id="films"></div>
+        </div>
+      </section>
+      <section id="lab" class="wrap lab">
+        <div class="mono over"><i></i> TRAINING LOG</div>
+        <div class="flex head">
+          <h2>Strategy evolution</h2>
+          <select id="player" aria-label="Player"></select>
+        </div>
+        <p class="muted">
+          After each practice round, the agent reviewed its prediction and rewrote both skills. Test
+          results use the same scripted Bloke opponent across two unseen maps with sides swapped.
+        </p>
+        <div class="split">
+          <div id="training">
+            <div id="versions"></div>
+            <div class="efficiency">
+              <div class="flex">
+                <b>Wins vs. Bloke</b
+                ><select aria-label="Training budget" id="budget">
+                  <option value="tokens">Cumulative tokens</option>
+                  <option value="wall">Cumulative seconds</option>
+                </select>
+              </div>
+              <div id="curve"></div>
+            </div>
+          </div>
+          <div class="skills" id="skills"></div>
+        </div>
+      </section>
+      <section class="wrap rules" id="rules">
+        <h2>FAQ</h2>
+        <details open>
+          <summary>What can the agents control?</summary>
+          <p>
+            Each entrant chooses a starting blueprint, ore, mining capacity, research queue, supply
+            priorities, turret pattern and a plan for deploying nests around the opposing base. A shared
+            executor handles remote logistics every 15 game seconds using real inventory. Factorio runs
+            the belts, power, production, combat and damage. This action set focuses on biter warfare and
+            does not cover the full oil and rocket chains.
+          </p>
+        </details>
+        <details>
+          <summary>Who makes decisions during play?</summary>
+          <p>
+            Ranked matches run the frozen v2 orders, including automatic resupply, repairs and an
+            enemy-count trigger. In the separate live series, both agents see their own factory snapshot
+            every 60 game seconds. The engine pauses while they issue orders. If two attempts fail,
+            standing orders continue. Training uses two practice rounds. Practice and live matches have a
+            25-minute limit.
+          </p>
+        </details>
+        <details>
+          <summary>What is the batch experiment?</summary>
+          <p id="probe"></p>
+        </details>
+        <details>
+          <summary>How are the ratings calculated?</summary>
+          <p>
+            All entrants start at 1500. The six pairs play on five seeds in both directions. Only native
+            wins count for Elo (K = 32), processed in match ID order. A timeout gives neither player
+            points. Practice, fixed-opponent tests and live matches are excluded. Ten matches per pair on
+            five maps give a limited estimate of performance.
+          </p>
+        </details>
+        <details>
+          <summary>Where do the images and numbers come from?</summary>
+          <p>
+            The opening overlay reveals the Rush blueprint in a slowed sequence. The logo marks the
+            highlighted area in post-production. Select “Footage only” for the original cut. Videos show
+            Steam client renders of verified match saves. Replays can differ slightly in timing after
+            loading. All results and sampled values come from the original headless runs. Lines connect
+            one-minute samples and the final tick. The skill text is generated by each agent and may
+            misdiagnose a failure. Usage includes harness overhead. Gemini CLI and DeepSeek Harness SDK
+            use a local text adapter to Penguin. The hosted DeepSeek Flash alias is not independently
+            version-verified.
+            <a style="text-decoration: underline" href="data/summary.json" download
+              >Download ratings and usage</a
+            >
+            or
+            <a style="text-decoration: underline" href="data/audit.json" download
+              >check the capture log and hashes</a
+            >.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap flex">
+        <b>FA / 02</b
+        ><span
+          >Independent project ·
+          <a href="https://mods.factorio.com/mod/biter-clash">Biter Clash by PunkSkeleton ↗</a></span
+        ><a href="media/leaderboard.mp4">Leaderboard video ↗</a><a href="media/cover.png">Cover ↗</a>
+      </div>
+    </footer>
+    <dialog id="screen">
+      <form method="dialog"><button aria-label="Close film">Close ×</button></form>
+      <video controls playsinline id="movie"></video>
+    </dialog>
+    <dialog id="opening" aria-labelledby="planTitle">
+      <div class="flex">
+        <div class="flex planheading">
+          <div>
+            <small>R1-3A &nbsp; / &nbsp; NORTH &nbsp; / &nbsp; GPT-6.2 SOL</small>
+            <h2 id="planTitle">Rush blueprint</h2>
+          </div>
+        </div>
+        <form method="dialog"><button aria-label="Close blueprint">Close ×</button></form>
+      </div>
+      <p>
+        Sol chose Rush in one command. Biter Clash placed all 873 pieces on tick 3,782. This diagram
+        slows down that batch in the order recorded during a verified replay.
+      </p>
+      <canvas
+        id="layout"
+        width="1728"
+        height="972"
+        aria-label="Blueprint placement order with the most recent piece highlighted"
+      ></canvas>
+      <div class="flex readout"><b id="pieceName"></b><span id="pieceCount"></span></div>
+      <input type="range" id="step" min="1" max="873" value="142" aria-label="Placement number" />
+      <div class="flex transport">
+        <button id="runPlan">▶ Play</button>
+        <button id="previousPiece" aria-label="Previous placement">−1</button>
+        <button id="nextPiece" aria-label="Next placement">+1</button>
+        <select id="rate" aria-label="Pieces per second">
+          <option value="6">6 / sec</option>
+          <option value="30">30 / sec</option>
+          <option value="90" selected>90 / sec</option>
+        </select>
+        <a href="media/build.mp4" download>MP4 ↓</a>
+      </div>
+    </dialog>
+    <script src="data/opening.js"></script>
+    <script src="data/season.js"></script>
+    <script src="main.js"></script>
+    <script src="opening.js"></script>
+  </body>
+</html>

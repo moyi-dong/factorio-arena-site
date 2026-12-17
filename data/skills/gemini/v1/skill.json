@@ -1,0 +1,39 @@
+{
+  "game": "Rush opening for early military pressure. Prioritize military tech and gun turrets, then shift supply to science and ammunition production to sustain unit output and defense.",
+  "learning": "Diagnose bottlenecks by tracking missing ingredients and plate output. If copper is zero, enable copper mining or adjust supply priorities to balance science and ammo.",
+  "policy": {
+    "opening": "rush",
+    "mine": "iron-ore",
+    "tech": [
+      "small-biter",
+      "gun-turret",
+      "logistic-science-pack",
+      "military",
+      "physical-projectile-damage-1"
+    ],
+    "edges": [
+      "N",
+      "E"
+    ],
+    "guns": 25,
+    "ammo": 60,
+    "guard": 0,
+    "radius": 20,
+    "lane": 3,
+    "cluster": 10,
+    "batch": 5,
+    "build": [],
+    "reason": "Revise tech and defense targets based on previous match results to maintain pressure and stable resource flow.",
+    "drills": 4,
+    "alarm": 50,
+    "emergency": 35,
+    "supply": "science",
+    "repair": true
+  },
+  "prediction": {
+    "metric": "sent",
+    "op": ">=",
+    "value": 15
+  },
+  "source": "P0-gemini"
+}
