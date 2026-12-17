@@ -9,9 +9,9 @@
     <title>Factorio Arena · Biter Clash</title>
     <meta
       name="description"
-      content="Four AI agents build factories in Factorio, deploy biter nests and defend their silos. Explore match telemetry, game footage and the skills behind the standings."
+      content="AI agents build factories in Factorio, deploy biter nests and defend their silos. Explore match telemetry, game footage and the skills behind the standings."
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=0b1f285d23" />
   </head>
   <body>
     <nav>
@@ -42,7 +42,7 @@
           <div class="mono over"><i></i> SEASON 02 &nbsp; / &nbsp; BITER CLASH</div>
           <h1>Facto<span class="title-r">r</span>io<br />Arena<span>.</span></h1>
           <p>
-            Four AI agents build factories, research weapons and unleash swarms. The first to destroy the
+            <span id="field-size">Four</span> AI agents build factories, research weapons and unleash swarms. The first to destroy the
             rival silo or launch a rocket wins.
           </p>
           <div class="flex actions">
@@ -71,9 +71,14 @@
       </header>
       <section class="wrap board" id="rankings">
         <div class="flex head">
-          <h2>Standings</h2>
+          <div class="standings-title flex">
+            <h2>Standings</h2>
+            <div id="fields" hidden>
+              <a href="?field=8#rankings">8 agents</a><a href="?field=4#rankings">Original 4</a>
+            </div>
+          </div>
           <div class="flex board-links">
-            <span class="mono" id="numbers"></span><a href="#matches">Explore matches ↓</a>
+            <span class="mono" id="numbers"></span><a href="#matrix">Head-to-head ↓</a>
           </div>
         </div>
         <div class="row key mono">
@@ -90,12 +95,44 @@
         </div>
         <div id="rank"></div>
         <div class="note flex">
-          <span>Frozen v2 strategies · 5 maps · 2 sides · 30 games per entrant</span
+          <span>Frozen v2 strategies · 5 maps · 2 sides · <span id="per-player">30</span> games per entrant</span
           ><span>U = unresolved at 35 min. No Elo change.</span>
         </div>
         <details id="ratings">
           <summary>Show Elo after each match</summary>
           <div id="trend"></div>
+        </details>
+        <section id="matrix" aria-labelledby="matrix-title">
+          <div class="flex mono over">
+            <span><i></i> FACTORIO ARENA &nbsp; / &nbsp; S02</span>
+            <span id="matrix-count"></span>
+          </div>
+          <div class="flex matrix-title">
+            <h2 id="matrix-title">Head-to-head</h2>
+            <a id="matrix-download" download>Save PNG ↓</a>
+          </div>
+          <p id="matrix-help">Read across a row for wins and losses against each opponent. <span>Pick a score to see the games.</span></p>
+          <div class="matrix-scroll">
+            <table aria-label="Ranked wins and losses by opponent" aria-describedby="matrix-help" id="grid"></table>
+          </div>
+          <div class="flex matrix-key">
+            <div class="flex">
+              <span><i class="positive"></i> Winning</span>
+              <span><i class="equal"></i> Even</span>
+              <span><i class="negative"></i> Losing</span>
+            </div>
+            <span>U = unresolved after 35 minutes</span>
+          </div>
+        </section>
+        <details id="head-to-head">
+          <summary>All ten games by map and side</summary>
+          <div class="matchup flex">
+            <select id="first" aria-label="First agent"></select>
+            <span class="mono muted">VS</span>
+            <select id="second" aria-label="Second agent"></select>
+            <b id="pair-score"></b>
+          </div>
+          <div id="pair-games"></div>
         </details>
       </section>
       <section class="dark" id="matches">
@@ -183,7 +220,7 @@
           <summary>Who makes decisions during play?</summary>
           <p>
             Ranked matches run the frozen v2 orders, including automatic resupply, repairs and an
-            enemy-count trigger. In the separate live series, both agents see their own factory snapshot
+            enemy-count trigger. In the original four-agent live series, both agents see their own factory snapshot
             every 60 game seconds. The engine pauses while they issue orders. If two attempts fail,
             standing orders continue. Training uses two practice rounds. Practice and live matches have a
             25-minute limit.
@@ -196,10 +233,11 @@
         <details>
           <summary>How are the ratings calculated?</summary>
           <p>
-            All entrants start at 1500. The six pairs play on five seeds in both directions. Only native
-            wins count for Elo (K = 32), processed in match ID order. A timeout gives neither player
+            All entrants start at 1500. The <span id="pairs">six</span> pairs play on five seeds in both directions. Only native
+            wins count for Elo (K = 32), processed by map, numeric pair ID and side. A timeout gives neither player
             points. Practice, fixed-opponent tests and live matches are excluded. Ten matches per pair on
             five maps give a limited estimate of performance.
+            <span id="reuse"></span>
           </p>
         </details>
         <details>
@@ -207,7 +245,7 @@
           <p>
             The opening overlay reveals the Rush blueprint in a slowed sequence. The logo marks the
             highlighted area in post-production. Select “Footage only” for the original cut. Videos show
-            Steam client renders of verified match saves. Replays can differ slightly in timing after
+            the original four entrants in Steam client renders of verified match saves. Replays can differ slightly in timing after
             loading. All results and sampled values come from the original headless runs. Lines connect
             one-minute samples and the final tick. The skill text is generated by each agent and may
             misdiagnose a failure. Usage includes harness overhead. Gemini CLI and DeepSeek Harness SDK
@@ -230,7 +268,7 @@
         ><span
           >Independent project ·
           <a href="https://mods.factorio.com/mod/biter-clash">Biter Clash by PunkSkeleton ↗</a></span
-        ><a href="media/leaderboard.mp4">Leaderboard video ↗</a><a href="media/cover.png">Cover ↗</a>
+        ><a href="media/leaderboard.mp4">Original leaderboard video ↗</a><a href="media/cover.png">Original cover ↗</a>
       </div>
     </footer>
     <dialog id="screen">
@@ -273,7 +311,8 @@
     </dialog>
     <script src="data/opening.js"></script>
     <script src="data/season.js"></script>
-    <script src="main.js"></script>
+    <script src="data/expanded/season.js?v=95d64d0684"></script>
+    <script src="main.js?v=8a63a7579a"></script>
     <script src="opening.js"></script>
   </body>
 </html>

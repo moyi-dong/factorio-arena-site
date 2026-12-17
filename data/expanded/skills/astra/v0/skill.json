@@ -1,0 +1,41 @@
+{
+  "game": "Rush small biters, concentrate nests on one approach and sustain pressure with iron mining. Unlock turrets immediately afterward, then green science and adrenaline. Every minute check nest shipments, loaded defenses, incoming enemies and silo health. Feed stalled production, reinforce threatened approaches and prioritize ammunition if defenses falter.",
+  "learning": "Record minute-by-minute science, shipments, plate output, loaded turrets, incoming enemies and silo health. Identify the earliest bottleneck or defensive breach. Compare the 600-second prediction with actual shipments. Change one variable next match, retain comparable checkpoints and evaluate whether earlier pressure or improved survival increases wins.",
+  "policy": {
+    "opening": "rush",
+    "mine": "iron-ore",
+    "tech": [
+      "small-biter",
+      "gun-turret",
+      "logistic-science-pack",
+      "adrenaline",
+      "military",
+      "physical-projectile-damage-1",
+      "weapon-shooting-speed-1",
+      "medium-biter"
+    ],
+    "edges": [
+      "W"
+    ],
+    "guns": 8,
+    "ammo": 10,
+    "guard": 0,
+    "radius": 16,
+    "lane": 3,
+    "cluster": 16,
+    "batch": 1,
+    "build": [],
+    "reason": "Unlock twelve parallel nest assemblers early, concentrate attacks and use mined iron to sustain production and emergency defenses.",
+    "drills": 5,
+    "alarm": 6,
+    "emergency": 20,
+    "supply": "science",
+    "repair": true
+  },
+  "prediction": {
+    "metric": "sent",
+    "op": ">=",
+    "value": 24
+  },
+  "source": null
+}

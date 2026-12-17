@@ -1,10 +1,27 @@
 "use strict";
 const $ = (id) => document.getElementById(id),
-  D = window.ARENA,
+  query = new URLSearchParams(location.search),
+  expanded = Boolean(window.EXPANDED) && query.get("field") !== "4",
+  dataDir = expanded ? "data/expanded/" : "data/",
+  D = expanded ? window.EXPANDED : window.ARENA,
   names = D.names;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const fmt = (t) => [Math.floor(t / 60), Math.floor(t % 60)].map((x) => ("0" + x).slice(-2)).join(":");
 const option = (key, title) => `<option value="${esc(key)}">${esc(title)}</option>`;
+if (window.EXPANDED) {
+  $("fields").hidden = false;
+  $("fields").children[expanded ? 0 : 1].setAttribute("aria-current", "page");
+}
+if (expanded) {
+  document.body.classList.add("expanded");
+  $("field-size").textContent = "Eight";
+  $("per-player").textContent = D.board[0].history.length - 1;
+  $("pairs").textContent = (D.board.length * (D.board.length - 1)) / 2;
+  $("reuse").textContent =
+    "The expanded table reuses the original 60 results and adds 220 new games. All ratings start over at 1500. Each group of four practiced separately.";
+  for (const a of document.querySelectorAll('a[href^="data/"]'))
+    a.setAttribute("href", dataDir + a.getAttribute("href").slice(5));
+}
 const movie = $("movie"),
   modal = $("screen");
 function play(src) {
@@ -38,7 +55,7 @@ function skill(v) {
     s = p.skills[v],
     pred = s.prediction,
     c = p.costs.training[v],
-    path = "data/skills/" + n + "/v" + v + "/";
+    path = dataDir + "skills/" + n + "/v" + v + "/";
   drawTraining(p);
   $("versions").innerHTML =
     '<div class="vrow mono"><span>SKILL</span><span>W / L / U</span><span>NESTS¹</span><span>HITS²</span></div>' +
@@ -131,7 +148,7 @@ function selectGame() {
       : "Unresolved",
     fmt(game.duration),
   ].join("  ·  ");
-  $("raw").href = "data/" + (game.intervention ? "ablation" : "games") + "/" + game.id + ".json";
+  $("raw").href = dataDir + (game.intervention ? "ablation" : "games") + "/" + game.id + ".json";
   const pair = (D.ablation || []).find((x) => x.original === game.id || x.variant === game.id);
   $("compare").innerHTML = "";
   if (pair) {
@@ -163,9 +180,7 @@ function draw() {
     y = (r, s) => 192 - (170 * r[s][metric]) / max;
   $("clock").textContent = fmt(sel.t);
   $("chart").innerHTML =
-    [22, 107, 192]
-      .map((y) => `<path d="M4 ${y}H716" stroke="#474a4c" stroke-dasharray="4 6"/>`)
-      .join("") +
+    [22, 107, 192].map((y) => `<path d="M4 ${y}H716" stroke="#474a4c" stroke-dasharray="4 6"/>`).join("") +
     `<path d="M${x(sel)} 4V196" stroke="#bbb"/>` +
     ["north", "south"]
       .map(
@@ -211,7 +226,6 @@ $("chart").onclick = (e) => {
   );
   draw();
 };
-const query = new URLSearchParams(location.search);
 const requestedMatch = query.get("match");
 if (Object.hasOwn(D.games, requestedMatch)) {
   $("stage").value = requestedMatch[0];
@@ -223,7 +237,115 @@ if (Object.hasOwn(D.games, requestedMatch)) {
       draw();
     }
   }
-} else selectStage("R1-6A");
+} else selectStage(expanded ? "R1-7A" : "R1-6A");
+const shortNames = {
+  astra: "Astra",
+  sol: "Sol",
+  argon: "Argon",
+  hydrogen: "Hydrogen",
+  lite: "3.1 Lite",
+  gemini: "3.5 Lite",
+  deepseek: "DS Flash",
+  pro: "DS Pro",
+};
+const ranked = Object.values(D.games).filter((g) => g.id.startsWith("R"));
+const record = (a, b) => {
+  const games = ranked.filter((g) => (g.north === a && g.south === b) || (g.north === b && g.south === a));
+  const count = (n) => games.filter((g) => g.winner === n).length;
+  const w = count(a),
+    l = count(b),
+    u = count(null);
+  return {
+    games,
+    w,
+    l,
+    u,
+    score: [w + (w === 1 ? " win" : " wins"), l + (l === 1 ? " loss" : " losses"), u + " unresolved"].join(
+      " · ",
+    ),
+  };
+};
+function gridCell(a, b) {
+  if (a === b) return '<td class="self" aria-label="Same player">—</td>';
+  const { w, l, u, score } = record(a, b);
+  const label = esc(names[a] + " vs " + names[b] + " · " + score);
+  const tone = w === l ? "equal" : w > l ? "positive" : "negative";
+  const margin = Math.abs(w - l);
+  return `<td><button class="${tone} ${margin >= 7 ? "strong" : ""}" style="--shade:${16 + margin * 8}%" data-a="${a}" data-b="${b}" title="${label}" aria-label="${label}" aria-controls="head-to-head">
+      <b>${w}<em>–</em>${l}</b>${u ? `<span>${u} U</span>` : ""}
+    </button></td>`;
+}
+$("grid").innerHTML =
+  '<thead><tr><th scope="col">W–L</th>' +
+  D.board.map((p) => `<th scope="col" title="${names[p.id]}"><span>${shortNames[p.id]}</span></th>`).join("") +
+  "</tr></thead><tbody>" +
+  D.board
+    .map(
+      ({ id }) =>
+        `<tr><th scope="row" aria-label="${names[id]}"><span>${names[id]}</span><span class="compact-name">${shortNames[id]}</span></th>${D.board.map((p) => gridCell(id, p.id)).join("")}</tr>`,
+    )
+    .join("") +
+  "</tbody>";
+$("matrix-download").href = expanded ? "media/head-to-head.png" : "media/head-to-head-4.png";
+$("matrix-count").textContent = ranked.length + " RANKED GAMES";
+$("grid").onclick = (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  $("first").value = button.dataset.a;
+  $("head-to-head").open = true;
+  pickRival(button.dataset.b);
+  $("head-to-head").scrollIntoView({ block: "nearest" });
+  $("head-to-head").querySelector("summary").focus({ preventScroll: true });
+};
+function highlightPair() {
+  const a = $("first").value,
+    b = $("second").value;
+  for (const btn of $("grid").querySelectorAll("button")) {
+    btn.classList.toggle("picked", $("head-to-head").open && btn.dataset.a === a && btn.dataset.b === b);
+  }
+}
+$("head-to-head").ontoggle = highlightPair;
+
+// The left column always puts the selected first player on the north side.
+function showPair() {
+  const a = $("first").value,
+    b = $("second").value;
+  const { games, score } = record(a, b);
+  $("pair-score").textContent = score;
+  highlightPair();
+  const cell = (g) => {
+    const result = !g.winner ? "Unresolved" : g.winner === a ? "Win" : "Loss";
+    return `<button data-match="${g.id}" title="Inspect ${g.id}"><b>${result}</b> ${fmt(g.duration)} ↗</button>`;
+  };
+  $("pair-games").innerHTML =
+    '<div class="mono muted">MAP</div><div class="mono muted">AS NORTH</div><div class="mono muted">AS SOUTH</div>' +
+    [...new Set(games.map((g) => g.seed))]
+      .sort((x, y) => x - y)
+      .map(
+        (seed) =>
+          `<div>${seed}</div>` +
+          [a, b].map((n) => cell(games.find((g) => g.seed === seed && g.north === n))).join(""),
+      )
+      .join("");
+}
+function pickRival(preferred) {
+  const rivals = D.board.filter((p) => p.id !== $("first").value);
+  $("second").innerHTML = rivals.map((p) => option(p.id, names[p.id])).join("");
+  if (rivals.some((p) => p.id === preferred)) $("second").value = preferred;
+  showPair();
+}
+$("first").innerHTML = $("player").innerHTML;
+if (expanded) $("first").value = "astra";
+pickRival(expanded ? "sol" : null);
+$("first").onchange = () => pickRival($("second").value);
+$("second").onchange = showPair;
+$("pair-games").onclick = (e) => {
+  const button = e.target.closest("[data-match]");
+  if (!button) return;
+  $("stage").value = "R";
+  selectStage(button.dataset.match);
+  $("matches").scrollIntoView();
+};
 const films = [
   ["R1-2B", "Through the trees"],
   ["R1-6A", "The last wave"],
@@ -313,7 +435,9 @@ function drawTraining(p) {
 }
 $("budget").onchange = () => drawTraining(D.players[$("player").value]);
 function plotElo() {
-  const color = ["#cf5000", "#14699b", "#7540aa", "#267644"];
+  const color = ["#cf5000", "#14699b", "#7540aa", "#267644", "#b32d50", "#008684", "#87652a", "#3c456d"];
+  const length = D.board[0].history.length - 1;
+  const step = 870 / length;
   const max = Math.ceil(Math.max(...D.board.flatMap((p) => p.history)) / 100) * 100;
   const min = Math.floor(Math.min(...D.board.flatMap((p) => p.history)) / 100) * 100;
   const y = (v) => 24 + (202 * (max - v)) / (max - min);
@@ -327,14 +451,13 @@ function plotElo() {
       '</text><path d="M66 ' +
       y(v) +
       'h870" stroke="#ccc"/>';
-  for (let i = 0; i <= 30; i += 5)
-    str +=
-      '<text x="' + (66 + 29 * i) + '" y="260" text-anchor="middle" fill="#606365">' + i + "</text>";
+  for (let i = 0; i <= length; i += length > 40 ? 10 : 5)
+    str += '<text x="' + (66 + step * i) + '" y="260" text-anchor="middle" fill="#606365">' + i + "</text>";
   D.board.forEach(
     (p, i) =>
       (str +=
         '<polyline points="' +
-        p.history.map((v, i) => [66 + 29 * i, y(v)].join(",")).join(" ") +
+        p.history.map((v, i) => [66 + step * i, y(v)].join(",")).join(" ") +
         '" fill="none" stroke="' +
         color[i] +
         '" stroke-width="3"/>'),
@@ -345,11 +468,7 @@ function plotElo() {
     D.board
       .map(
         (p, i) =>
-          '<span><span class="swatch" style="background:' +
-          color[i] +
-          '"></span>' +
-          names[p.id] +
-          "</span>",
+          '<span><span class="swatch" style="background:' + color[i] + '"></span>' + names[p.id] + "</span>",
       )
       .join("") +
     "</div>";
@@ -360,7 +479,7 @@ if (D.ablation) {
   const records = (key) =>
     ["w", "l", "u"].map((result) => D.ablation.filter((x) => x[key] === result).length).join(" / ");
   $("probe").textContent =
-    "After the league, we replayed all 30 Sol fixtures. We changed only its deployment threshold from one available nest to five. Maps, sides and opponents stayed fixed. Sol went from " +
+    "We replayed Sol’s 30 fixtures from the original four-agent league. We changed only its deployment threshold from one available nest to five. Maps, sides and opponents stayed fixed. Sol went from " +
     records("before") +
     " to " +
     records("after") +
@@ -376,8 +495,7 @@ if (D.ablation?.length === 30) {
         const pairs = D.ablation.filter((x) =>
           [D.games[x.original].north, D.games[x.original].south].includes(n),
         );
-        const record = (k) =>
-          ["w", "l", "u"].map((v) => pairs.filter((x) => x[k] === v).length).join(" / ");
+        const record = (k) => ["w", "l", "u"].map((v) => pairs.filter((x) => x[k] === v).length).join(" / ");
         return (
           "<tr><td>" +
           names[n] +

@@ -1,0 +1,39 @@
+{
+  "game": "Rush opening for early military pressure. Prioritize military tech and gun turrets to secure perimeter, then logistic science for upgrades. Balance iron/copper mining for steady ammunition and assembler production while defending against biter clashes.",
+  "learning": "Analyze production bottlenecks and ammo consumption every match. If turrets run dry, increase mine drills or adjust ammo policy per gun. Refine tech queue timing based on actual science pack output rates.",
+  "policy": {
+    "opening": "rush",
+    "mine": "iron-ore",
+    "tech": [
+      "small-biter",
+      "gun-turret",
+      "logistic-science-pack",
+      "military",
+      "physical-projectile-damage-1"
+    ],
+    "edges": [
+      "N",
+      "E"
+    ],
+    "guns": 20,
+    "ammo": 50,
+    "guard": 0,
+    "radius": 20,
+    "lane": 3,
+    "cluster": 10,
+    "batch": 5,
+    "build": [],
+    "reason": "Early rush opening secures quick biter nests and military defense against initial enemy pressure.",
+    "drills": 3,
+    "alarm": 50,
+    "emergency": 35,
+    "supply": "nests",
+    "repair": true
+  },
+  "prediction": {
+    "metric": "red",
+    "op": ">=",
+    "value": 100
+  },
+  "source": null
+}
